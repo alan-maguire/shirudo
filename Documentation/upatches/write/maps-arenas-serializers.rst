@@ -273,6 +273,7 @@ at 0, the restore at boot included. The LSM refuses an update of the map
 from userspace and a writable descriptor for it, and counts each attempt
 as ``MapWrite`` or ``MapFdWrite`` (:doc:`/security/tamper-counters`), so
 root cannot set the count back without a signed unload. ``shirudo
+upatch list`` shows the count in its ``BLOCKED`` column, and ``shirudo
 upatch map <upatch> shirudo_shield`` reads it as it reads any other map.
 
 Limits
