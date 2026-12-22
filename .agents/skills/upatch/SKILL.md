@@ -41,7 +41,8 @@ walk through every command below.
 - A shield includes `shield.h` and refuses with
   `return shirudo_shield_block(-E...);`, which counts the refusal in
   its `shirudo_shield` map; a detector that lets the call through keeps
-  its own count (`write/maps-arenas-serializers.rst`).
+  its own count (`write/maps-arenas-serializers.rst`). A Rust shield
+  uses `bpf_progs::shield!()` (the `upatch-rust` skill).
 - Keep accumulated records in one `BPF_MAP_TYPE_ARENA` map with a
   `shirudo_serialize__<map>` program that walks them;
   `upatches/kernel-obs/obs_table.h` is the template. The operator

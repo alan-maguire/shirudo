@@ -529,7 +529,10 @@ unit tests offline with the pinned Rust toolchain.
        before load, while attached and after unload. The final eight
        load and unload events carry the signed payload digests.
        When supplied with ``rust-core-e2e.bpf.o``, it also checks Rust
-       CO-RE field reads, a helper, a kfunc and the signed event chain.
+       CO-RE field reads, a helper, a kfunc, the signed event chain and
+       the count of ``bpf_progs::shield!()``: ``upatch list`` gives
+       ``blocked`` 0 after the load and 1 after one refused probe socket
+       and one allowed ``AF_UNIX`` socket.
 
 ``tpm`` (4)
 ~~~~~~~~~~~

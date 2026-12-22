@@ -276,6 +276,12 @@ root cannot set the count back without a signed unload. ``shirudo
 upatch list`` shows the count in its ``BLOCKED`` column, and ``shirudo
 upatch map <upatch> shirudo_shield`` reads it as it reads any other map.
 
+A shield written in Rust with the ``bpf-progs`` crate invokes
+``bpf_progs::shield!()`` once, which declares the same map and a
+function ``shield_block``, and returns ``shield_block(Errno::EPERM)``
+where it refuses. ``shield_block`` adds to the map with ``fetch_add``,
+which needs the C shim of ``shirudo build --experimental-rust-core``.
+
 Limits
 ------
 
